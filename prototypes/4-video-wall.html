@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#000; color:#fff; font:15px/1.5 Inter, system-ui, sans-serif; overflow-x:hidden; }
+  .bar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 16px;
+         background:rgba(0,0,0,.75); backdrop-filter:blur(10px); }
+  .bar h1 { font:400 20px 'Archivo Black', sans-serif; margin:0 16px 0 0; letter-spacing:-.01em; text-transform:uppercase; }
+  .chip { border:1px solid #444; background:transparent; color:#bbb; border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .chip:hover { border-color:#fff; color:#fff; }
+  .chip.on { background:#fff; color:#000; border-color:#fff; }
+
+  .wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); grid-auto-rows:180px; grid-auto-flow:dense; gap:3px; padding:3px; }
+  .cell { position:relative; overflow:hidden; background:#111; cursor:pointer; transition:opacity .4s; }
+  .cell.big { grid-column:span 2; grid-row:span 2; }
+  .cell.wide { grid-column:span 2; }
+  .cell video { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(1) brightness(.45); transform:scale(1.02);
+                transition:filter .35s ease, transform .6s ease; }
+  .cell:hover video { filter:none; transform:scale(1.08); }
+  .cell .lbl { position:absolute; left:10px; bottom:8px; right:10px; font:400 15px/1.1 'Archivo Black', sans-serif; text-transform:uppercase;
+               opacity:0; transform:translateY(8px); transition:all .3s ease; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  .cell:hover .lbl { opacity:1; transform:none; }
+  .cell.hide { display:none; }
+  .wall.focus .cell:not(:hover) { opacity:.6; }
+
+  .about { position:fixed; left:16px; bottom:16px; max-width:420px; z-index:20; background:rgba(0,0,0,.8); backdrop-filter:blur(10px);
+           border:1px solid #333; border-radius:12px; padding:14px 16px; font-size:13px; color:#ccc; }
+  .about a { color:#fff; }
+  .about button { float:right; background:none; border:0; color:#888; cursor:pointer; font-size:16px; line-height:1; }
+</style>
+</head>
+<body>
+  <div class="bar" id="bar"><h1 id="name"></h1></div>
+  <main class="wall" id="wall"></main>
+  <div class="about" id="about"><button aria-label="Close" onclick="this.parentNode.remove()">×</button><span id="intro"></span> <a id="li">LinkedIn ↗</a></div>
+
+<script src="data.js"></script>
+<script>
+  document.getElementById("name").textContent = SITE.name;
+  document.getElementById("intro").textContent = SITE.intro;
+  document.getElementById("li").href = SITE.linkedin;
+  var wall = document.getElementById("wall"), bar = document.getElementById("bar");
+
+  // Build every clip as a tile; first clip of each project is a big tile
+  var cells = [];
+  PROJECTS.forEach(function (p) {
+    p.clips.forEach(function (c, i) {
+      var d = document.createElement("div");
+      d.className = "cell" + (i === 0 ? " big" : (i % 3 === 2 ? " wide" : ""));
+      d.dataset.slug = p.slug;
+      d.innerHTML = '<video muted loop playsinline preload="metadata"></video><span class="lbl"></span>';
+      d.querySelector("video").src = c.src;
+      d.querySelector("video").poster = c.poster;
+      d.querySelector(".lbl").textContent = p.title;
+      d.onclick = function () { location.href = p.url; };
+      cells.push(d);
+    });
+  });
+  // shuffle so projects mix together
+  for (var i = cells.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = cells[i]; cells[i] = cells[j]; cells[j] = t; }
+  cells.forEach(function (c) { wall.appendChild(c); });
+  wall.addEventListener("mouseover", function () { wall.classList.add("focus"); });
+  wall.addEventListener("mouseleave", function () { wall.classList.remove("focus"); });
+
+  // Only play what's visible
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target.querySelector("video");
+      if (e.isIntersecting) v.play().catch(function () {}); else v.pause();
+    });
+  }, { rootMargin: "100px" });
+  cells.forEach(function (c) { io.observe(c); });
+
+  // Filter chips
+  function chip(label, slug) {
+    var b = document.createElement("button");
+    b.className = "chip" + (slug ? "" : " on"); b.textContent = label;
+    b.onclick = function () {
+      bar.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      cells.forEach(function (c) { c.classList.toggle("hide", !!slug && c.dataset.slug !== slug); });
+    };
+    bar.appendChild(b);
+  }
+  chip("All", null);
+  PROJECTS.forEach(function (p) { chip(p.title, p.slug); });
+</script>
+</body>
+</html>

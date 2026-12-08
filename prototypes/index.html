@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f5f1; --ink:#17181a; --soft:#6b6e74; --line:#dddbd4; --accent:#d9480f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111214; --ink:#ecebe7; --soft:#8d9096; --line:#2a2c30; --accent:#ff7a3d; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Inter, system-ui, sans-serif; }
+  .wrap { width:min(820px, 100% - 32px); margin:0 auto; padding:56px 0 80px; }
+  h1 { font-size:36px; letter-spacing:-.03em; margin:0 0 8px; }
+  .sub { color:var(--soft); margin:0 0 32px; }
+  .scale { display:flex; justify-content:space-between; font:500 12px 'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--soft); }
+  .bar { height:6px; border-radius:3px; margin:8px 0 24px; background:linear-gradient(90deg, #9aa0a6, var(--accent), #ff1f6b); }
+  a.row { display:grid; grid-template-columns:44px 1fr auto; gap:16px; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line);
+          color:inherit; text-decoration:none; }
+  a.row:hover h2 { color:var(--accent); }
+  .n { font:500 13px 'JetBrains Mono', monospace; color:var(--soft); }
+  h2 { font-size:20px; margin:0 0 2px; letter-spacing:-.01em; transition:color .15s; }
+  p { margin:0; color:var(--soft); font-size:15px; }
+  .lvl { font:500 11px 'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:.06em; padding:3px 8px; border-radius:4px; border:1px solid var(--line); color:var(--soft); white-space:nowrap; }
+  .cur { margin-top:28px; font-size:14px; color:var(--soft); }
+  .cur a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Design prototypes</h1>
+  <p class="sub">Home page variations, from subtle refactors to wild interactive experiments. All use the real projects, clips and site text.</p>
+  <div class="scale"><span>Subtle</span><span>Wild</span></div>
+  <div class="bar"></div>
+
+  <a class="row" href="1-index-list.html"><span class="n">01</span><div><h2>Index List</h2><p>Typographic numbered list. Hover a row and its clip floats beside the cursor.</p></div><span class="lvl">Refactor</span></a>
+  <a class="row" href="2-showreel.html"><span class="n">02</span><div><h2>Showreel</h2><p>Full-screen biped video hero, then a dark masonry grid that fades in as you scroll.</p></div><span class="lvl">Refactor+</span></a>
+  <a class="row" href="3-blueprint.html"><span class="n">03</span><div><h2>Blueprint</h2><p>Engineering drawing theme with a crosshair cursor and coordinates. Clips go from blueprint-tinted to full color.</p></div><span class="lvl">Themed</span></a>
+  <a class="row" href="4-video-wall.html"><span class="n">04</span><div><h2>Video Wall</h2><p>Every clip from every project playing at once in a mosaic. Hover to light one up, filter by project.</p></div><span class="lvl">Bold</span></a>
+  <a class="row" href="5-workbench.html"><span class="n">05</span><div><h2>Workbench</h2><p>Photo cards scattered on a cutting mat. Drag them around, click one to open a window with all its clips.</p></div><span class="lvl">Playful</span></a>
+  <a class="row" href="6-terminal.html"><span class="n">06</span><div><h2>Terminal</h2><p>The site as a command line: <code>ls</code>, <code>play walky</code>, <code>open 3</code>. Clips play inline. Tab completes.</p></div><span class="lvl">Wild</span></a>
+  <a class="row" href="7-physics.html"><span class="n">07</span><div><h2>Physics Playground</h2><p>Cards drop in with real physics. Grab and throw them, shake the pile, click to open.</p></div><span class="lvl">Wildest</span></a>
+
+  <p class="cur">Current design for comparison: <a href="../index.html">../index.html</a></p>
+</div>
+</body>
+</html>
