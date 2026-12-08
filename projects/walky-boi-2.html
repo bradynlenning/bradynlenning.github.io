@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walky Boi 2.0 · Bradyn Lenning</title>
+  <meta name="description" content="PLACEHOLDER_TEXT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Bradyn Lenning</a>
+      <nav class="site-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap--narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <p class="eyebrow">PLACEHOLDER_TEXT</p>
+      <h1>“Walky Boi 2.0”</h1>
+      <p class="lede">PLACEHOLDER_TEXT</p>
+    </header>
+
+    <article class="prose">
+      <p>"Walky Boi 2.0" is an Arduino-based quadruped robot that I developed after "Walky Boi 1.0." Similarly to the original, the largest challenge for this project was figuring how four legged animals actually walked. This time, I turned to my dog, Kilani, for help. I recorded her walking across the room to try to get a better understanding of her gait, and compensated her with treats for her participation in the study.</p>
+
+      <figure class="wide">
+        <video src="../assets/projects/walky-boi-2/kilani.mp4" poster="../assets/projects/walky-boi-2/kilani.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>PLACEHOLDER_TEXT</figcaption>
+      </figure>
+
+      <p>After analyzing Kilani's gait, I started to get a better understanding of how four-legged animals walked. At first, I tried to brute force programming all of the legs of the robot individually. These attempts mostly led to moving forward slightly then unceremoniously flopping over. After researching a bit more, I came to the realization that each leg of a four legged animal basically follows the same path. Using this information, I programmed the motion of a single leg, and then applied that same motion to all of the other legs, with each leg just starting at a different point in the sequence (e.g. one leg would be in the part of the cycle where it lifts up and moves forward when another was moving back and pushing the bot forward).</p>
+
+      <figure class="is-portrait">
+        <video src="../assets/projects/walky-boi-2/walking.mp4" poster="../assets/projects/walky-boi-2/walking.jpg" muted loop playsinline controls preload="metadata"></video>
+      </figure>
+
+      <p>Using the strategy above, I was able to get the bot to smoothly walk forward. For the fun of it, I also developed a start-up sequence.</p>
+
+      <figure class="is-portrait">
+        <video src="../assets/projects/walky-boi-2/startup.mp4" poster="../assets/projects/walky-boi-2/startup.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>PLACEHOLDER_TEXT</figcaption>
+      </figure>
+    </article>
+
+    <nav class="pager">
+      <a class="prev" href="mit-marine-robotics-team.html"><span>Previous</span>← MIT Marine Robotics Team</a>
+      <a class="next" href="robotic-arm.html"><span>Next</span>Robotic Arm →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Bradyn Lenning</span>
+      <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+    </div>
+  </footer>
+  <script src="../assets/js/video-hover.js"></script>
+</body>
+</html>

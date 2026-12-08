@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotic Arm · Bradyn Lenning</title>
+  <meta name="description" content="PLACEHOLDER_TEXT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Bradyn Lenning</a>
+      <nav class="site-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap--narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <p class="eyebrow">PLACEHOLDER_TEXT</p>
+      <h1>Robotic Arm</h1>
+      <p class="lede">PLACEHOLDER_TEXT</p>
+    </header>
+
+    <article class="prose">
+      <p>This is a small Arduino-based robotic arm that I created in high school. It uses a small TV remote and IR sensor for controls. At first, it was only able to be controlled manually, by pressing different buttons on the remote to move each servo individually. I then developed a basic system that allowed me to record and play back "points", which are the rotations of each servo at different time steps. This allowed the arm to automatically loop through a sequence of movements, as shown in the video below.</p>
+
+      <figure class="is-portrait">
+        <video src="../assets/projects/robotic-arm/playback.mp4" poster="../assets/projects/robotic-arm/playback.jpg" muted loop playsinline controls preload="metadata"></video>
+      </figure>
+
+      <p>I then changed up the design of the robot so that it was more sturdy and specialized to pick up small cardboard boxes. I also greatly improved the point recording and playback system so that I could cycle through recorded points and make edits. This allowed me to make more complex and interesting programs without having to restart if I made a mistake. I actually used a version of this program to develop the walking robots that I created later.</p>
+
+      <figure class="is-portrait">
+        <video src="../assets/projects/robotic-arm/box-pickup.mp4" poster="../assets/projects/robotic-arm/box-pickup.jpg" muted loop playsinline controls preload="metadata"></video>
+      </figure>
+
+      <p>A few months later, I got a 3D printer and designed 3D printed hardware. I also created a system that allowed the arm to move in straight lines along coordinate axes by calculating the angle of each servo required to move the tip to the correct place. This also allowed the robot to automatically make simple drawings such as the circle being drawn on the right.</p>
+
+      <div class="media-pair">
+        <figure>
+          <video src="../assets/projects/robotic-arm/3d-printed-arm.mp4" poster="../assets/projects/robotic-arm/3d-printed-arm.jpg" muted loop playsinline controls preload="metadata"></video>
+          <figcaption>PLACEHOLDER_TEXT</figcaption>
+        </figure>
+        <figure>
+          <video src="../assets/projects/robotic-arm/drawing-circle.mp4" poster="../assets/projects/robotic-arm/drawing-circle.jpg" muted loop playsinline controls preload="metadata"></video>
+          <figcaption>PLACEHOLDER_TEXT</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <nav class="pager">
+      <a class="prev" href="walky-boi-2.html"><span>Previous</span>← “Walky Boi 2.0”</a>
+      <a class="next" href="assorted-projects.html"><span>Next</span>Assorted Random Projects →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Bradyn Lenning</span>
+      <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+    </div>
+  </footer>
+  <script src="../assets/js/video-hover.js"></script>
+</body>
+</html>

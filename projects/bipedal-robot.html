@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bipedal Robot · Bradyn Lenning</title>
+  <meta name="description" content="PLACEHOLDER_TEXT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Bradyn Lenning</a>
+      <nav class="site-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap--narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <p class="eyebrow">PLACEHOLDER_TEXT</p>
+      <h1>Bipedal Robot</h1>
+      <p class="lede">PLACEHOLDER_TEXT</p>
+    </header>
+
+    <section class="compare wide" id="compare">
+      <figure>
+        <span class="tag">Sim</span>
+        <video src="../assets/projects/bipedal-robot/sim-walking.mp4" poster="../assets/projects/bipedal-robot/sim-walking.jpg" autoplay muted playsinline preload="auto"></video>
+      </figure>
+      <figure>
+        <span class="tag">Real</span>
+        <video src="../assets/projects/bipedal-robot/walking.mp4" poster="../assets/projects/bipedal-robot/walking.jpg" autoplay muted playsinline preload="auto"></video>
+      </figure>
+      <div class="compare-bar">
+        <span>PLACEHOLDER_TEXT</span>
+        <button type="button" id="compare-toggle" aria-label="Pause">❚❚</button>
+        <button type="button" id="compare-restart">Restart ↺</button>
+      </div>
+    </section>
+
+    <article class="prose story">
+      <h2>PLACEHOLDER_TEXT</h2>
+      <p>During Junior/Senior year of MIT, I worked on hardware for a bipedal robot. My lab partner and I used 3D printing and waterjet cutting (got to operate it ourselves) to create a hardware prototype that unfortunately never walked.</p>
+
+      <p>My labmate and I are currently revamping this project to get the boy walking!</p>
+
+      <figure>
+        <img src="../assets/projects/bipedal-robot/junior-year.jpg" alt="The bipedal robot prototype at the end of junior year" loading="lazy">
+        <figcaption>Picture from end of Junior year at MIT.</figcaption>
+      </figure>
+
+      <h2>PLACEHOLDER_TEXT</h2>
+      <p>I've been getting interested in computational geometry, so I thought it would be interesting to do the designing using tools that I create. Basically what I'm working on is a library that takes in a bunch of primitives (cylinders, boxes, spheres etc) that can be modelled mathematically and applying boolean operations between them to make more complex geometries. Instead of drawing and extruding, just defining origins and radii etc (maybe a bit tedious). After defining the brackets and high detail things with this, I developed 3D Topology Optimization in python mostly from scratch. Kinda crazy how solving FEA is just solving Ax = b (matrices are wizardry).</p>
+
+      <p>The intent here is to define boundaries and generatively design the parts in between, ideally using a urdf file and doing boolean operations to cut away sections from min to max joint angles to ensure clearance.</p>
+
+      <div class="media-pair wide">
+        <figure>
+          <img src="../assets/projects/bipedal-robot/defined-geometry.jpg" alt="Defined geometries and bounding boxes for topology optimization" loading="lazy">
+          <figcaption>Left: defined geometries and bounding boxes of topology.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/bipedal-robot/topology-optimized-leg.jpg" alt="Topology optimized part in the leg assembly" loading="lazy">
+          <figcaption>Right: the topology optimized part incorporated into the leg assembly (still very WIP).</figcaption>
+        </figure>
+      </div>
+
+      <figure class="wide">
+        <video src="../assets/projects/bipedal-robot/hardware-test.mp4" poster="../assets/projects/bipedal-robot/hardware-test.jpg" muted loop playsinline controls preload="metadata"></video>
+      </figure>
+
+      <h2>PLACEHOLDER_TEXT</h2>
+      <p>I've been running some experiments/learning about how to use RL with MuJoCo.</p>    </article>
+
+    <nav class="pager">
+      <a class="next" href="mit-2007.html"><span>Next</span>MIT 2.007 →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Bradyn Lenning</span>
+      <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+    </div>
+  </footer>
+  <script src="../assets/js/video-hover.js"></script>
+  <script>
+    // Keep the sim and real clips in step: both start together, and when the
+    // longer one finishes they restart together (the shorter holds its last frame).
+    (function () {
+      var vids = Array.prototype.slice.call(document.querySelectorAll("#compare video"));
+      var toggle = document.getElementById("compare-toggle");
+      var paused = false;
+      function restart() {
+        vids.forEach(function (v) { v.currentTime = 0; });
+        if (!paused) vids.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      }
+      vids.forEach(function (v) {
+        v.addEventListener("ended", function () {
+          if (vids.every(function (x) { return x.ended; })) restart();
+        });
+      });
+      toggle.onclick = function () {
+        paused = !paused;
+        vids.forEach(function (v) { if (paused) v.pause(); else if (!v.ended) v.play(); });
+        toggle.textContent = paused ? "▶" : "❚❚";
+        toggle.setAttribute("aria-label", paused ? "Play" : "Pause");
+      };
+      document.getElementById("compare-restart").onclick = restart;
+      // start both at the same moment once they can play
+      Promise.all(vids.map(function (v) {
+        return new Promise(function (r) { v.readyState >= 3 ? r() : v.addEventListener("canplay", r, { once: true }); });
+      })).then(restart);
+    })();
+  </script>
+</body>
+</html>

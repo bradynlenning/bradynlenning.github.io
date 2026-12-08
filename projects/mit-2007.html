@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIT 2.007 · Bradyn Lenning</title>
+  <meta name="description" content="PLACEHOLDER_TEXT">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Bradyn Lenning</a>
+      <nav class="site-nav">
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap--narrow">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <p class="eyebrow">PLACEHOLDER_TEXT</p>
+      <h1>MIT 2.007</h1>
+      <p class="lede">PLACEHOLDER_TEXT</p>
+    </header>
+
+    <article class="prose">
+      <p>Spring 2022, I took a class at MIT where students must individually design and fabricate robots for a competition at the end of the semester. I have learned a lot about open-ended design and how fabricating parts seems to always take significantly longer than expected. On the left is a simple robot I designed to test concepts. On the right is an early prototype of a lifting mechanism.</p>
+
+      <div class="media-pair">
+        <figure>
+          <video src="../assets/projects/mit-2007/test-robot.mp4" poster="../assets/projects/mit-2007/test-robot.jpg" muted loop playsinline controls preload="metadata"></video>
+          <figcaption>PLACEHOLDER_TEXT</figcaption>
+        </figure>
+        <figure>
+          <video src="../assets/projects/mit-2007/lift-prototype.mp4" poster="../assets/projects/mit-2007/lift-prototype.jpg" muted loop playsinline controls preload="metadata"></video>
+          <figcaption>PLACEHOLDER_TEXT</figcaption>
+        </figure>
+      </div>
+
+      <p>An important aspect of the class was taking a very open-ended objective of scoring points in a competition into specific design requirements. For instance, raising the beaver on the board gave 30 points while requiring 20N of force and 0.8m of extension. On the right is my prototype lifting mechanism lifting said beaver. All of the parts in the robot were designed and fabricated by myself using waterjet cutting, machining, and sheet metal bending.</p>
+
+      <div class="media-pair">
+        <figure>
+          <img src="../assets/projects/mit-2007/beaver-cad.jpg" alt="Robot design for the 2.007 competition" loading="lazy">
+        </figure>
+        <figure>
+          <video src="../assets/projects/mit-2007/lifting-beaver.mp4" poster="../assets/projects/mit-2007/lifting-beaver.jpg" muted loop playsinline controls preload="metadata"></video>
+          <figcaption>PLACEHOLDER_TEXT</figcaption>
+        </figure>
+      </div>
+
+      <p>Shown below is that same lifting mechanism in an early stage. It is controlled via PID using a potentiometer at the joint as an input. This design combines a rack and pinion system with longer "arm" segments for structure. The lifting mechanism has 4 degrees of freedom, but 3 are coupled in software due to geometry constraints.</p>
+
+      <div class="media-pair">
+        <figure>
+          <video src="../assets/projects/mit-2007/lift-early-1.mp4" poster="../assets/projects/mit-2007/lift-early-1.jpg" muted loop playsinline controls preload="metadata"></video>
+        </figure>
+        <figure>
+          <video src="../assets/projects/mit-2007/lift-early-2.mp4" poster="../assets/projects/mit-2007/lift-early-2.jpg" muted loop playsinline controls preload="metadata"></video>
+        </figure>
+      </div>
+
+      <figure class="is-portrait">
+        <video src="../assets/projects/mit-2007/final-test.mp4" poster="../assets/projects/mit-2007/final-test.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>Testing the final product.</figcaption>
+      </figure>
+
+      <p>Though my robot suffered crippling technical difficulties during the final competition, it still placed top 16. Overall, this project was an incredible learning experience.</p>
+    </article>
+
+    <nav class="pager">
+      <a class="prev" href="bipedal-robot.html"><span>Previous</span>← Bipedal Robot</a>
+      <a class="next" href="walky-boi-1.html"><span>Next</span>“Walky Boi 1.0” →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Bradyn Lenning</span>
+      <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
+    </div>
+  </footer>
+  <script src="../assets/js/video-hover.js"></script>
+</body>
+</html>
