@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bipedal Robot · Bradyn Lenning</title>
-  <meta name="description" content="PLACEHOLDER_TEXT">
+  <title>“The Boy” Bipedal Robot · Bradyn Lenning</title>
+  <meta name="description" content="A 10-DOF biped designed in code and trained to walk with reinforcement learning in MuJoCo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -25,60 +25,198 @@
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <header class="project-head">
-      <p class="eyebrow">PLACEHOLDER_TEXT</p>
-      <h1>Bipedal Robot</h1>
-      <p class="lede">PLACEHOLDER_TEXT</p>
+      <p class="eyebrow">Ongoing · 2026</p>
+      <h1>“The Boy” Bipedal Robot</h1>
+      <p class="lede">A 10-DOF biped I designed in code and taught to walk with reinforcement learning in MuJoCo.</p>
+      <a class="try-sim" href="#sim-lab"><span class="try-sim-icon">▶</span> Drive it yourself <span class="try-sim-sub">The real walking policy, live in your browser</span></a>
     </header>
 
     <section class="compare wide" id="compare">
-      <figure>
+      <figure class="is-pip" title="Swap views">
         <span class="tag">Sim</span>
         <video src="../assets/projects/bipedal-robot/sim-walking.mp4" poster="../assets/projects/bipedal-robot/sim-walking.jpg" autoplay muted playsinline preload="auto"></video>
       </figure>
-      <figure>
+      <figure class="is-main">
         <span class="tag">Real</span>
         <video src="../assets/projects/bipedal-robot/walking.mp4" poster="../assets/projects/bipedal-robot/walking.jpg" autoplay muted playsinline preload="auto"></video>
       </figure>
       <div class="compare-bar">
-        <span>PLACEHOLDER_TEXT</span>
+        <span>The same walking policy in simulation and on the real robot.</span>
+        <button type="button" id="compare-swap">Swap ⇄</button>
         <button type="button" id="compare-toggle" aria-label="Pause">❚❚</button>
         <button type="button" id="compare-restart">Restart ↺</button>
       </div>
     </section>
 
     <article class="prose story">
-      <h2>PLACEHOLDER_TEXT</h2>
-      <p>During Junior/Senior year of MIT, I worked on hardware for a bipedal robot. My lab partner and I used 3D printing and waterjet cutting (got to operate it ourselves) to create a hardware prototype that unfortunately never walked.</p>
+      <h2>Designing it in code</h2>
+      <p>This version of the biped is intentionally simple: 5 degrees of freedom per leg, with the motors arranged in series to avoid the complexity of mechanical linkages. Weighing in at 18 lb and about two feet tall, it was sized so each link could be printed in one piece.</p>
+      <p>I wrote my own constructive geometry library (partly curiosity about computational geometry, partly spite toward Fusion 360's free plan). Instead of sketches and extrusions, it's a Python library that performs operations on primitives like cylinders and rectangular prisms to design functional parts.</p>
 
-      <p>My labmate and I are currently revamping this project to get the boy walking!</p>
-
-      <figure>
-        <img src="../assets/projects/bipedal-robot/junior-year.jpg" alt="The bipedal robot prototype at the end of junior year" loading="lazy">
-        <figcaption>Picture from end of Junior year at MIT.</figcaption>
-      </figure>
-
-      <h2>PLACEHOLDER_TEXT</h2>
-      <p>I've been getting interested in computational geometry, so I thought it would be interesting to do the designing using tools that I create. Basically what I'm working on is a library that takes in a bunch of primitives (cylinders, boxes, spheres etc) that can be modelled mathematically and applying boolean operations between them to make more complex geometries. Instead of drawing and extruding, just defining origins and radii etc (maybe a bit tedious). After defining the brackets and high detail things with this, I developed 3D Topology Optimization in python mostly from scratch. Kinda crazy how solving FEA is just solving Ax = b (matrices are wizardry).</p>
-
-      <p>The intent here is to define boundaries and generatively design the parts in between, ideally using a urdf file and doing boolean operations to cut away sections from min to max joint angles to ensure clearance.</p>
-
-      <div class="media-pair wide">
+      <div class="v3-gallery wide">
         <figure>
-          <img src="../assets/projects/bipedal-robot/defined-geometry.jpg" alt="Defined geometries and bounding boxes for topology optimization" loading="lazy">
-          <figcaption>Left: defined geometries and bounding boxes of topology.</figcaption>
+          <img src="../assets/projects/bipedal-robot/v3-front34.webp" alt="Render of the biped, three-quarter front view" loading="lazy">
         </figure>
         <figure>
-          <img src="../assets/projects/bipedal-robot/topology-optimized-leg.jpg" alt="Topology optimized part in the leg assembly" loading="lazy">
-          <figcaption>Right: the topology optimized part incorporated into the leg assembly (still very WIP).</figcaption>
+          <img src="../assets/projects/bipedal-robot/v3-side.webp" alt="Render of the biped from the side" loading="lazy">
+        </figure>
+        <figure>
+          <img src="../assets/projects/bipedal-robot/v3-back34.webp" alt="Render of the biped, three-quarter back view" loading="lazy">
+        </figure>
+        <p class="v3-caption">Rendered from the generated geometry: black printed links, gray motors taken from an innocent robot dog.</p>
+      </div>
+
+      <div class="build-gallery">
+        <figure><img src="../assets/projects/bipedal-robot/build-6679.webp" alt="The built biped from the front, hanging from a safety strap" loading="lazy" width="1200" height="1600"></figure>
+        <figure><img src="../assets/projects/bipedal-robot/build-6680.webp" alt="The built biped from the side" loading="lazy" width="1200" height="1600"></figure>
+        <p class="v3-caption">And the real thing.</p>
+      </div>
+
+      <p>A link isn't drawn. It's defined by the two things it connects, and the shape in between is derived. Here's how the thigh was designed with this process:</p>
+
+      <figure class="link-steps wide" id="link-steps">
+        <div class="link-steps-view">
+          <img src="../assets/projects/bipedal-robot/link-step-1.webp" alt="Step 1: the two interfaces" class="is-on">
+          <img src="../assets/projects/bipedal-robot/link-step-2.webp" alt="Step 2: keepout volumes around each interface" loading="lazy">
+          <img src="../assets/projects/bipedal-robot/link-step-3.webp" alt="Step 3: convex hull of the keepouts" loading="lazy">
+          <img src="../assets/projects/bipedal-robot/link-step-4.webp" alt="Step 4: real interface geometry stamped into the hull" loading="lazy">
+          <img src="../assets/projects/bipedal-robot/link-step-5.webp" alt="Step 5: bolt access and motor clearance cut away, shown in red" loading="lazy">
+          <img src="../assets/projects/bipedal-robot/link-step-6.webp" alt="Step 6: the designed thigh link" loading="lazy">
+          <div class="link-steps-nav">
+            <button type="button" data-step="prev" aria-label="Previous step">←</button>
+            <span class="link-steps-count">1 / 6</span>
+            <button type="button" data-step="next" aria-label="Next step">→</button>
+          </div>
+        </div>
+        <div class="link-steps-side">
+          <ol class="link-steps-list" role="tablist" aria-label="Thigh link, step by step">
+            <li><button type="button" role="tab" aria-selected="true"><b>Interfaces</b><span>The hip-pitch rotor it hangs from and the mount for the knee motor it carries.</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false"><b>Keepouts</b><span>A simple envelope around each interface.</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false"><b>Convex hull</b><span>The hull of the keepouts becomes the rough body.</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false"><b>Stamp in hardware</b><span>The keepout zones are swapped for the detailed interface geometry.</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false"><b>Cut clearances</b><span>Bolt access and room for the motor behind the rotor are cut away (red).</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false"><b>Designed part</b><span>The finished thigh, ready to print.</span></button></li>
+          </ol>
+          <figcaption>Click through the steps, or use the arrows.</figcaption>
+        </div>
+      </figure>
+
+      <h3>The motors</h3>
+      <p>The motors were taken from a robot dog that was unlucky enough to end up in my hands (surprisingly, buying an entire robot dog off eBay is cheaper than buying comparable motors individually). They look identical to Unitree's GO-M8010 motors, which have an SDK… but they actually use a proprietary protocol that I had to reverse engineer. Turns out “looks identical” and “speaks the same language” are very different things.</p>
+      <div class="media-trio">
+        <figure>
+          <video src="../assets/projects/bipedal-robot/dog-walk.mp4" poster="../assets/projects/bipedal-robot/dog-walk.jpg" muted loop playsinline controls preload="metadata" width="720" height="1280"></video>
+          <figcaption>The dog on its last walk.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/bipedal-robot/dog-teardown.webp" alt="A disassembled robot dog leg showing the motor and gearing" loading="lazy" width="900" height="1200">
+          <figcaption>Taking it apart.</figcaption>
+        </figure>
+        <figure>
+          <video src="../assets/projects/bipedal-robot/motor-bench.mp4" poster="../assets/projects/bipedal-robot/motor-bench.jpg" muted loop playsinline controls preload="metadata" width="720" height="1280"></video>
+          <figcaption>Motor bench test.</figcaption>
         </figure>
       </div>
 
-      <figure class="wide">
-        <video src="../assets/projects/bipedal-robot/hardware-test.mp4" poster="../assets/projects/bipedal-robot/hardware-test.jpg" muted loop playsinline controls preload="metadata"></video>
+      <h2>Getting it to walk</h2>
+      <p>The controller is a small neural network: 43 sensor inputs in, 10 joint targets out, 50 times a second. It's trained with PPO in MuJoCo MJX on a GPU, with friction, masses, motor parameters and control delay randomized so it doesn't overfit the sim. Getting it onto hardware meant measuring the real motors (friction, inertia, about 8 ms of delay) and making the sim match. Bring-up went in small steps: single motors on the bench, then squat tests, and finally a very nervous me hitting go on a walking policy for the first time.</p>
+      <figure class="is-portrait is-clip">
+        <video src="../assets/projects/bipedal-robot/leash-walk.mp4" poster="../assets/projects/bipedal-robot/leash-walk.jpg" muted loop playsinline controls preload="metadata" width="720" height="1280"></video>
+        <figcaption>An early run, like a rambunctious toddler on a leash.</figcaption>
+      </figure>
+      <p>Below is that same policy, running live in your browser.</p>
+    </article>
+
+    <section class="sim-lab wide" id="sim-lab" data-base="../assets/projects/bipedal-robot/sim/" aria-label="Interactive simulation of the walking policy">
+      <header class="sim-head">
+        <h3>Drive it yourself</h3>
+        <p>Drag the pad or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. Then hit <b class="bonk-word">Bonk!</b></p>
+      </header>
+      <div class="sim-stage">
+        <div class="sim-robot">
+          <canvas></canvas>
+          <div class="sim-cover">
+            <img src="../assets/projects/bipedal-robot/v3-front34.webp" alt="" class="sim-poster">
+            <button class="sim-start" type="button">▶ Run the walking policy</button>
+            <p class="sim-status">Runs right here in your browser</p>
+          </div>
+          <span class="tag">Sim · live</span>
+          <div class="sim-toast" hidden>Fell over, resetting…</div>
+          <div class="sim-bonk-wrap">
+            <span class="sim-bonk-hint" aria-hidden="true">Go on, give it a bonk</span>
+            <button type="button" data-act="push" class="sim-bonk" title="Push the robot with a swinging log" aria-label="Push the robot with a swinging log">Bonk!</button>
+          </div>
+        </div>
+        <div class="sim-latent">
+          <div class="sim-latent-plot">
+          <canvas></canvas>
+          <span class="tag">Policy hidden state · 3 PCs</span>
+          <ul class="sim-legend">
+            <li><i class="sw sw-live"></i>Now</li>
+            <li><i class="sw sw-walk"></i>Walking 0.15 / 0.3 / 0.45 m/s</li>
+            <li><i class="sw sw-turn"></i>Turning in place</li>
+            <li><i class="sw sw-stand"></i>Standing</li>
+            <li><label><input type="checkbox" data-act="real"> <i class="sw sw-real"></i>Real robot log</label></li>
+          </ul>
+          </div>
+          <p class="sim-latent-note">The policy's last hidden layer (128 numbers) squashed to three dimensions. Each gait is a loop, standing is a single point, and the real robot's logged runs trace the same loop as the sim, just noisier.</p>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <div class="pad" title="Drag to walk and turn"><span class="pad-knob"></span></div>
+        <p class="sim-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or drag the pad</p>
+        <dl class="sim-readout">
+          <div><dt>Command</dt><dd><span data-out="vx">0.00</span> m/s</dd></div>
+          <div><dt>Turn</dt><dd><span data-out="wz">0.00</span> rad/s</dd></div>
+          <div><dt>Speed</dt><dd><span data-out="speed">0.00</span> m/s</dd></div>
+          <div><dt>Nearest gait</dt><dd data-out="gait">–</dd></div>
+        </dl>
+        <div class="sim-buttons">
+          <button type="button" data-act="reset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <article class="prose">
+      <p class="sim-note">Walking backwards is unreliable (it works better combined with a turn). That's the policy, not the browser sim, and it's on the list.</p>
+    </article>
+
+    <article class="prose story story--cont">
+      <h2>How it got this simple</h2>
+      <p>“The Boy” is actually the third leg design. The first two mostly taught me what to cut.</p>
+
+      <h3>The first prototype</h3>
+      <p>During junior and senior year at MIT, my lab partner and I built a biped from 3D-printed parts and waterjet-cut plate. We learned a lot, but unfortunately it never walked.</p>
+      <figure class="is-medium">
+        <img src="../assets/projects/bipedal-robot/junior-year.jpg" alt="The bipedal robot prototype at the end of junior year" loading="lazy">
+        <figcaption>End of junior year at MIT.</figcaption>
       </figure>
 
-      <h2>PLACEHOLDER_TEXT</h2>
-      <p>I've been running some experiments/learning about how to use RL with MuJoCo.</p>    </article>
+      <h3>The ambitious version</h3>
+      <p>When I picked the project back up after graduating, I started by trying to improve on our undergrad design, which meant doubling down on our crazy multi-linkage legs. Carbon-fiber linkages kept the motors up near the hip, and I built topology optimization into my geometry library to grow the parts between the interfaces.</p>
+      <div class="media-pair">
+        <figure>
+          <img src="../assets/projects/bipedal-robot/topology-design-space.jpg" alt="Topology optimization setup: a box design volume, two motor mounts with loads, and the fixed rotor mount" loading="lazy">
+          <figcaption>The setup: motor mounts, the pivot (blue), and the design volume between them (orange).</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/projects/bipedal-robot/topology-optimized-leg.jpg" alt="Printed topology-optimized leg with a carbon-fiber linkage" loading="lazy">
+          <figcaption>The optimized part, printed and assembled.</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <video src="../assets/projects/bipedal-robot/hardware-test.mp4" poster="../assets/projects/bipedal-robot/hardware-test.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>First powered test of the linkage leg.</figcaption>
+      </figure>
+
+      <h3>Cutting it down</h3>
+      <p>Without a machine shop, making complex linkages stiff enough was an uphill battle. Every linkage and optimized part was one more thing to debug before anything walked. So “The Boy” drops both: one motor per joint, each driving the next link directly. The code-first design approach carried over (it's what builds the links above), and topology optimization can make a comeback once the simple version walks well.</p>
+    </article>
+
+    <section class="prose thanks">
+      <h2>Special thanks</h2>
+      <p>Michael Chen, for helping me buy an unsuspecting robot dog off eBay. Ge Yang, our postdoc mentor on the undergrad version. And Nathan Kim, for helping with the soldering.</p>
+    </section>
 
     <nav class="pager">
       <a class="next" href="mit-2007.html"><span>Next</span>MIT 2.007 →</a>
@@ -91,7 +229,70 @@
       <a href="https://www.linkedin.com/in/bradyn-lenning/">LinkedIn</a>
     </div>
   </footer>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script>
+    // Load the sim only when asked, and say why if it can't start.
+    (function () {
+      var btn = document.querySelector("#sim-lab .sim-start");
+      var status = document.querySelector("#sim-lab .sim-status");
+      function fail(msg) {
+        btn.disabled = false;
+        document.getElementById("sim-lab").classList.remove("is-loading");
+        status.textContent = msg;
+      }
+      btn.addEventListener("click", function () {
+        if (location.protocol === "file:") {
+          fail("The sim needs the page served over http(s). Opened from disk, the browser blocks it.");
+          return;
+        }
+        btn.disabled = true;
+        import("../assets/js/biped/app.js")
+          .then(function (m) { return m.start(); })
+          .catch(function (e) { console.error(e); fail("Couldn't start the sim: " + (e && e.message ? e.message : e)); });
+      });
+      // "Drive it yourself" in the header: jump to the sim and start it
+      var lab = document.getElementById("sim-lab");
+      document.querySelector(".try-sim").addEventListener("click", function (e) {
+        e.preventDefault();
+        lab.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (!btn.disabled && !lab.classList.contains("is-running")) btn.click();
+      });
+    })();
+  </script>
   <script src="../assets/js/video-hover.js"></script>
+  <script>
+    // Thigh-link stepper: tabs, arrows, and a slow autoplay until the reader takes over.
+    (function () {
+      document.querySelectorAll(".link-steps").forEach(function (fig) {
+        var imgs = fig.querySelectorAll(".link-steps-view img");
+        var tabs = fig.querySelectorAll(".link-steps-list button");
+        var count = fig.querySelector(".link-steps-count");
+        var cur = 0, timer = null, n = tabs.length;
+        function show(i) {
+          cur = (i + n) % n;
+          tabs.forEach(function (t, j) { t.setAttribute("aria-selected", String(cur === j)); });
+          imgs.forEach(function (im, j) { im.classList.toggle("is-on", cur === j); });
+          count.textContent = (cur + 1) + " / " + n;
+        }
+        function stop() { clearInterval(timer); timer = null; fig.classList.remove("is-auto"); }
+        tabs.forEach(function (b, i) { b.addEventListener("click", function () { stop(); show(i); }); });
+        fig.querySelector("[data-step=prev]").addEventListener("click", function () { stop(); show(cur - 1); });
+        fig.querySelector("[data-step=next]").addEventListener("click", function () { stop(); show(cur + 1); });
+        new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting && timer === null && !fig.dataset.touched) {
+            fig.classList.add("is-auto");
+            timer = setInterval(function () { show(cur + 1); }, 2600);
+          } else if (!es[0].isIntersecting && timer !== null) { clearInterval(timer); timer = null; }
+        }, { threshold: 0.6 }).observe(fig);
+        fig.addEventListener("pointerdown", function () { fig.dataset.touched = "1"; stop(); });
+      });
+    })();
+  </script>
   <script>
     // Keep the sim and real clips in step: both start together, and when the
     // longer one finishes they restart together (the shorter holds its last frame).
@@ -115,6 +316,11 @@
         toggle.setAttribute("aria-label", paused ? "Play" : "Pause");
       };
       document.getElementById("compare-restart").onclick = restart;
+      // one big view, the other as a corner inset; clicking the inset swaps them
+      var figs = Array.prototype.slice.call(document.querySelectorAll("#compare figure"));
+      function swap() { figs.forEach(function (f) { f.classList.toggle("is-main"); f.classList.toggle("is-pip"); }); }
+      document.getElementById("compare-swap").onclick = swap;
+      figs.forEach(function (f) { f.addEventListener("click", function () { if (f.classList.contains("is-pip")) swap(); }); });
       // start both at the same moment once they can play
       Promise.all(vids.map(function (v) {
         return new Promise(function (r) { v.readyState >= 3 ? r() : v.addEventListener("canplay", r, { once: true }); });
