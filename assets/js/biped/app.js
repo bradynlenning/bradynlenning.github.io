@@ -374,7 +374,10 @@ function makeInput(pad) {
     if (m > 1) { x /= m; y /= m; }
     padCmd.x = x; padCmd.y = y;
   }
-  pad.addEventListener("pointerdown", (e) => { pad.setPointerCapture(e.pointerId); padCmd.active = true; setPad(e); });
+  pad.addEventListener("pointerdown", (e) => {
+    try { pad.setPointerCapture(e.pointerId); } catch (_) { /* synthetic events have no capturable pointer */ }
+    padCmd.active = true; setPad(e);
+  });
   pad.addEventListener("pointermove", (e) => { if (padCmd.active) setPad(e); });
   const end = () => { padCmd.active = false; padCmd.x = padCmd.y = 0; };
   pad.addEventListener("pointerup", end);

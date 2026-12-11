@@ -112,7 +112,13 @@ a:hover { text-decoration-thickness: 2px; }
   background: currentColor; animation: pulse 1.6s ease-in-out infinite;
 }
 @keyframes pulse { 50% { opacity: .25; } }
-@media (max-width: 640px) { .feature { aspect-ratio: 4 / 5; } }
+/* phones: show the whole 16:9 clip, with the text stacked underneath instead of over a tall crop */
+@media (max-width: 640px) {
+  .feature { aspect-ratio: auto; max-height: none; }
+  .feature video { position: relative; display: block; height: auto; aspect-ratio: 16 / 9; }
+  .feature::after { display: none; }
+  .feature-body { position: relative; padding-top: 18px; }
+}
 
 .grid {
   display: grid; gap: 24px;
@@ -379,9 +385,12 @@ figure.is-portrait { max-width: min(480px, 100%); margin-inline: auto; }
 .sim-controls {
   display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px 6px 4px; font-size: 14px; color: var(--ink-soft);
 }
+/* the drive pad sits on the sim view, bottom-left (Bonk! is bottom-right) */
 .pad {
-  position: relative; width: 88px; height: 88px; flex: none; border-radius: 50%; cursor: grab; touch-action: none;
-  border: 1px solid var(--line); background: radial-gradient(circle, var(--bg) 0 30%, var(--surface) 70%);
+  position: absolute; left: 14px; bottom: 14px; z-index: 2; width: 96px; height: 96px; border-radius: 50%; cursor: grab; touch-action: none;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(circle, color-mix(in srgb, var(--surface) 92%, transparent) 0 30%, color-mix(in srgb, var(--surface) 70%, transparent) 70%);
+  box-shadow: 0 1px 6px rgba(0,0,0,.12); backdrop-filter: blur(2px);
 }
 .pad::before, .pad::after { content: ""; position: absolute; background: var(--line); }
 .pad::before { left: 50%; top: 10px; bottom: 10px; width: 1px; }
@@ -390,7 +399,8 @@ figure.is-portrait { max-width: min(480px, 100%); margin-inline: auto; }
   position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; z-index: 1; border-radius: 50%;
   background: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: none;
 }
-.sim-keys { margin: 0; }
+/* no keyboard on touch screens, so only mention the pad there */
+@media (hover: none) and (pointer: coarse) { .has-keys { display: none; } }
 kbd {
   display: inline-block; min-width: 22px; padding: 1px 5px; margin-right: 3px; text-align: center;
   font: 500 12px var(--mono); color: var(--ink); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--bg);
@@ -496,8 +506,10 @@ html { overflow-x: clip; }
 .bonk-word { font-weight: 900; letter-spacing: .03em; color: #17181a; background: #ffd23f; padding: 0 5px; border-radius: 5px; }
 @media (max-width: 720px) {
   .sim-bonk { font-size: 18px; padding: 9px 16px 10px; }
-  .sim-bonk-wrap { right: 10px; bottom: 10px; gap: 10px; }
+  .sim-bonk-wrap { right: 10px; bottom: 10px; gap: 10px; flex-direction: column; align-items: flex-end; }
   .sim-bonk-hint { font-size: 13px; }
+  .sim-bonk-hint::after { right: 22px; top: auto; bottom: -8px; margin-top: 0; transform: rotate(135deg); }
+  .pad { left: 10px; bottom: 10px; width: 92px; height: 92px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sim-bonk:hover, .sim-lab.show-bonk-hint .sim-bonk:not(:hover) { animation: none; }

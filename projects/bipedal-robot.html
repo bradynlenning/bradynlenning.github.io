@@ -130,7 +130,7 @@
     <section class="sim-lab wide" id="sim-lab" data-base="../assets/projects/bipedal-robot/sim/" aria-label="Interactive simulation of the walking policy">
       <header class="sim-head">
         <h3>Drive it yourself</h3>
-        <p>Drag the pad or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. Then hit <b class="bonk-word">Bonk!</b></p>
+        <p>Drag the pad<span class="has-keys"> or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>. Then hit <b class="bonk-word">Bonk!</b></p>
       </header>
       <div class="sim-stage">
         <div class="sim-robot">
@@ -142,6 +142,7 @@
           </div>
           <span class="tag">Sim · live</span>
           <div class="sim-toast" hidden>Fell over, resetting…</div>
+          <div class="pad" title="Drag to walk and turn"><span class="pad-knob"></span></div>
           <div class="sim-bonk-wrap">
             <span class="sim-bonk-hint" aria-hidden="true">Go on, give it a bonk</span>
             <button type="button" data-act="push" class="sim-bonk" title="Push the robot with a swinging log" aria-label="Push the robot with a swinging log">Bonk!</button>
@@ -163,8 +164,6 @@
         </div>
       </div>
       <div class="sim-controls">
-        <div class="pad" title="Drag to walk and turn"><span class="pad-knob"></span></div>
-        <p class="sim-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or drag the pad</p>
         <dl class="sim-readout">
           <div><dt>Command</dt><dd><span data-out="vx">0.00</span> m/s</dd></div>
           <div><dt>Turn</dt><dd><span data-out="wz">0.00</span> rad/s</dd></div>
